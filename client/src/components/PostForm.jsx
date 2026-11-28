@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import './PostForm.css';
 
 const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
@@ -10,6 +12,8 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
     const [errors, setErrors] = useState({});
 
     const { title, body } = formData;
+
+    const [activeTab, setActiveTab] = useState('write'); // 'write' or 'preview'
 
     const onChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -69,17 +73,51 @@ const PostForm = ({ mode, initialData, onSubmit, onCancel, loading }) => {
                 </div>
 
                 <div className="form-group">
-                    <label htmlFor="body">Body</label>
-                    <textarea
-                        id="body"
-                        name="body"
-                        value={body}
-                        onChange={onChange}
-                        placeholder="Write your post content here..."
-                        rows="12"
-                        className={errors.body ? 'input-error' : ''}
-                        disabled={loading}
-                    />
+                    <div className="body-header">
+                        <label htmlFor="body">Body</label>
+                        <div className="preview-tabs" role="tablist">
+                            <button
+                                type="button"
+                                className={activeTab === 'write' ? 'active' : ''}
+                                onClick={() => setActiveTab('write')}
+                                role="tab"
+                                aria-selected={activeTab === 'write'}
+                            >
+                                Write
+                            </button>
+                            <button
+                                type="button"
+                                className={activeTab === 'preview' ? 'active' : ''}
+                                onClick={() => setActiveTab('preview')}
+                                role="tab"
+                                aria-selected={activeTab === 'preview'}
+                            >
+                                Preview
+                            </button>
+                        </div>
+                    </div>
+
+                    {activeTab === 'write' ? (
+                        <textarea
+                            id="body"
+                            name="body"
+                            value={body}
+                            onChange={onChange}
+                            placeholder="Write your post content here..."
+                            rows="12"
+                            className={errors.body ? 'input-error' : ''}
+                            disabled={loading}
+                        />
+                    ) : (
+                        <div className="markdown-preview">
+                            {body.trim() ? (
+                                <Markdown remarkPlugins={[remarkGfm]}>{body}</Markdown>
+                            ) : (
+                                <p className="preview-empty">Nothing to preview yet.</p>
+                            )}
+                        </div>
+                    )}
+
                     {errors.body && <span className="field-error">{errors.body}</span>}
                 </div>
 

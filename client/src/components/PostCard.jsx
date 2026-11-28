@@ -7,6 +7,23 @@ const PostCard = ({ post }) => {
         return new Date(dateString).toLocaleDateString(undefined, options);
     };
 
+const getPlainTextPreview = (markdown, length = 150) => {
+    const plainText = markdown
+        .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+        .replace(/<[^>]*>/g, '')
+        .replace(/[#>*_~`]/g, '')
+        .replace(/^\s*[-+]\s+/gm, '')
+        .replace(/^\s*\d+\.\s+/gm, '')
+        .replace(/\r?\n/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    return plainText.length > length
+        ? `${plainText.substring(0, length)}...`
+        : plainText;
+};
+
     return (
         <div className="post-card">
             <Link to={`/posts/${post._id}`} className="post-card-link">
@@ -16,8 +33,7 @@ const PostCard = ({ post }) => {
                     <span className="post-date">{formatDate(post.createDate)}</span>
                 </div>
                 <p className="post-preview">
-                    {post.body.substring(0, 150)}
-                    {post.body.length > 150 ? '...' : ''}
+                    {getPlainTextPreview(post.body)}
                 </p>
                 <span className="read-more">Read more {'\u2192'}</span>
             </Link>
