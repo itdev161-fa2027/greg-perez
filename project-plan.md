@@ -46,3 +46,23 @@ To protect from injected scripts, test and make sure that HTML does not run when
 Tools: Copilot
 What I used them for: When encountering unexpected errors, Copilot may be used for debugging.
 How I checked the result: Copilot will be set to Ask, not Agent. Suggested changes will be tested before being implemented.
+
+## Milestone 2: Progress
+
+Task status:
+
+1. Install react-markdown and remark-gfm - Done
+2. Update PostDetail.jsx, PostCard.jsx, PostForm.jsx - Done
+3. Add a search box to the Home page - In progress
+4. Debounce the search input - Not started
+
+What works now: Markdown is now implemented in posts with post preview tab - Commit: "Markdown support added"
+Changes to the plan: none
+Problems: Not knowing where to begin led me to research what was needed to make necessary changes.
+Remaining work: Implementing a post search box and debouncing the search input.
+
+## AI Usage
+
+Tools: Copilot
+What I used them for: When encountering unexpected errors, Copilot may be used for debugging.
+How I checked the result: Copilot will be set to Ask, not Agent. Suggested changes will be tested before being implemented.
